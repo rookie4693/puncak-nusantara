@@ -229,12 +229,12 @@ function newGame(mode){
   show("game");loadLevel();
 }
 function show(id){
-  keepAwake(id==="game"||id==="ff"||id==="exam"||id==="drill");
+  keepAwake(id==="game"||id==="ff"||id==="exam"||id==="drill"||id==="online");
   if(id!=="drill")drStopTimer();
   if(typeof musScreen==="function")musScreen(id);
-  ["start","ff","game","end","exam","examEnd","drill","drillEnd"].forEach(function(s){$(s).hidden=(s!==id);});
+  ["start","ff","game","end","exam","examEnd","drill","drillEnd","online"].forEach(function(s){$(s).hidden=(s!==id);});
   if(id!=="exam"&&E&&E.timer){clearInterval(E.timer);E.timer=null;}
-  $("routeOpen").hidden=(id!=="game");$("setBtn").hidden=(id==="game"||id==="drill"||id==="exam"||id==="ff");if(id!=="game"){stopDrone();document.body.classList.remove("tense");}
+  $("routeOpen").hidden=(id!=="game");$("setBtn").hidden=(id==="game"||id==="drill"||id==="exam"||id==="ff"||id==="online");if(id!=="game"){stopDrone();document.body.classList.remove("tense");}
   if(id!=="ff"&&F&&F.timer)clearInterval(F.timer);
   window.scrollTo(0,0);
 }
@@ -657,5 +657,5 @@ $("pName").value=store.get("name","");$("ffOn").checked=store.get("ff",true);
 useRoute(store.get("route","nusantara"));
 setMuted(muted);applySettings();renderStats();
 setupInstall();wireMore();
-window.__pn={mus:function(){return MUS;},bank:BANK,state:function(){return S;},ff:function(){return F;},exam:function(){return E;},drill:function(){return D;},daily:dailyQuestions,toast:showToast};
+window.__pn={on:function(){return O;},mus:function(){return MUS;},bank:BANK,state:function(){return S;},ff:function(){return F;},exam:function(){return E;},drill:function(){return D;},daily:dailyQuestions,toast:showToast};
 })();

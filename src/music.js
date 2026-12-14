@@ -48,7 +48,7 @@ function musStop(){MUS.want=false;musPause();musNowUI();}
 function musScreen(id){
   if(!MUSIC.length)return;
   if(id==="exam"){musPause();return;}
-  musDuck(id==="game"||id==="ff"?0.7:1);
+  musDuck(id==="game"||id==="ff"||id==="online"?0.7:1);
   if(MUS.want&&musicOn())musStart();
 }
 function musSettingsChanged(){

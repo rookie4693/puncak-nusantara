@@ -614,6 +614,20 @@ a.wordmark:focus-visible{outline:3px solid var(--kunyit);outline-offset:2px}
 .np-t small{color:var(--muted);font-size:13px}
 @media (max-width:900px){.nowplay{order:5}}
 
+/* duel daring */
+.segs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.onpick{margin:12px 0}
+.onnet{margin:10px 0 0;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--t-kunyit);font-weight:700}
+.onbar{margin-top:12px}
+.onbar .pl i{font-style:normal;font-size:13.5px;font-family:var(--fb);font-weight:600;flex-basis:100%;color:var(--muted)}
+.onbar .pl.me{background:var(--t-laut)}
+.onbar .pl.off{opacity:.7;border-style:dashed}
+.onlobby,.onend{margin-top:14px}
+.oncode{font-family:var(--fd);font-weight:800;font-size:clamp(40px,12vw,64px);letter-spacing:.14em;margin:4px 0 6px;line-height:1.1;font-variant-numeric:tabular-nums}
+.onerr{margin:8px 0 0;padding:10px 12px;border-radius:10px;border:2px solid var(--merah);font-weight:700}
+#onCodeIn{text-transform:uppercase;letter-spacing:.12em;font-family:var(--fd);font-size:22px}
+#online .answers .ans.mine{outline:3px solid var(--laut);outline-offset:2px}
+
 </style>
 </head>
 <body>
@@ -705,8 +719,9 @@ a.wordmark:focus-visible{outline:3px solid var(--kunyit);outline-offset:2px}
         </div>
         <div class="xcard c-langit">
           <h2><span class="xi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M10 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></span>Duel</h2>
-          <p>Dua pemain, satu HP. Lima babak, soal makin sulit, poin makin besar. Gantian menjawab.</p>
-          <button class="btn" id="duelBtn" type="button" aria-haspopup="dialog">Mulai duel</button>
+          <p id="duelText">Dua pemain, satu HP. Lima babak, soal makin sulit, poin makin besar. Gantian menjawab.</p>
+          <button class="btn" id="duelBtn" type="button" aria-haspopup="dialog">Duel di satu HP</button>
+          <button class="btn primary" id="onBtn" type="button" aria-haspopup="dialog" hidden>Duel daring pakai kode</button>
         </div>
         <div class="xcard c-daun">
           <h2><span class="xi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></span>Lencana</h2>
@@ -909,6 +924,56 @@ a.wordmark:focus-visible{outline:3px solid var(--kunyit);outline-offset:2px}
       </div>
     </section>
 
+    <section id="online" hidden aria-label="Duel daring">
+      <div class="exam">
+        <div class="whereabouts exhead">
+          <div class="place"><span class="label">Duel daring</span><b id="onCount">Ruang tunggu</b></div>
+          <div class="prize"><span>Skormu</span><b id="onMe">0</b></div>
+          <div class="drtime" id="onTime" role="timer" hidden></div>
+        </div>
+        <p class="onnet" id="onNet" role="status" hidden></p>
+        <div class="duelbar onbar" id="onBar"></div>
+        <div class="panel onlobby" id="onLobby">
+          <span class="label">Kode ruang</span>
+          <p class="oncode" id="onCode" aria-live="polite"></p>
+          <p id="onLobbyMsg"></p>
+          <div class="row">
+            <button class="btn" id="onInvite" type="button">Bagikan undangan</button>
+            <button class="btn primary" id="onStart" type="button" hidden>Mulai duel</button>
+          </div>
+          <p class="note" id="onRule">Sepuluh soal, 20 detik per soal. Benar dapat 100 poin, ditambah bonus sampai 100 poin kalau menjawab lebih cepat.</p>
+        </div>
+        <div id="onPlay" hidden>
+          <div class="qcard">
+            <div class="kawung" aria-hidden="true"></div>
+            <figure class="qphoto" id="onFig" hidden><img id="onImg" alt="" width="640" height="360"><button class="photo-cr" type="button" id="onCr" aria-label="Kredit foto"></button></figure>
+            <div class="q-in">
+              <span class="label" id="onCat"></span>
+              <h2 class="qtext" id="onText" tabindex="-1"></h2>
+            </div>
+          </div>
+          <div class="answers" id="onOpts" role="group" aria-label="Pilihan jawaban"></div>
+          <div class="panel feedback" id="onFb" hidden>
+            <span class="stamp" id="onStamp"></span>
+            <h2 id="onFbTitle"></h2>
+            <p id="onFbAnswer"></p>
+            <p class="fact" id="onFbFact"></p>
+            <p class="note" id="onNextMsg"></p>
+          </div>
+        </div>
+        <div class="panel onend" id="onEnd" hidden>
+          <h2 id="onEndTitle" tabindex="-1"></h2>
+          <div id="onEndSum"></div>
+          <div class="row">
+            <button class="btn primary" id="onAgain" type="button">Main lagi di ruang ini</button>
+            <button class="btn" id="onShare" type="button">Bagikan hasil</button>
+          </div>
+          <div class="review" id="onReview"></div>
+        </div>
+        <div class="row"><button class="btn" id="onQuit" type="button">Keluar dari duel</button></div>
+      </div>
+    </section>
+
     <section id="drillEnd" hidden aria-labelledby="drEndTitle">
       <div class="result">
         <div>
@@ -1034,6 +1099,24 @@ a.wordmark:focus-visible{outline:3px solid var(--kunyit);outline-offset:2px}
     <div class="field"><label for="duelA">Pemain pertama</label><input id="duelA" maxlength="16" autocomplete="off" placeholder="Pemain 1"></div>
     <div class="field"><label for="duelB">Pemain kedua</label><input id="duelB" maxlength="16" autocomplete="off" placeholder="Pemain 2"></div>
     <div class="row"><button class="btn" type="button" data-close>Batal</button><button class="btn primary" type="submit">Mulai duel</button></div>
+  </form>
+</dialog>
+
+<dialog id="onDlg" aria-labelledby="onDlgTitle">
+  <form class="dlg" id="onForm">
+    <h2 id="onDlgTitle">Duel daring</h2>
+    <p>Kamu dan temanmu menjawab soal yang sama pada saat yang sama, dari HP masing-masing. Makin cepat benar, makin besar poinnya.</p>
+    <div class="field"><label for="onName">Namamu</label><input id="onName" maxlength="16" autocomplete="off" placeholder="Pendaki"></div>
+    <fieldset class="seg onpick">
+      <legend>Mau apa?</legend>
+      <div class="segs two">
+        <label><input type="radio" name="onKind" value="new" id="onKindNew" checked><span>Buat ruang baru</span></label>
+        <label><input type="radio" name="onKind" value="join" id="onKindJoin"><span>Masuk pakai kode</span></label>
+      </div>
+    </fieldset>
+    <div class="field" id="onCodeField" hidden><label for="onCodeIn">Kode dari temanmu</label><input id="onCodeIn" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Contoh: K7MQ2"></div>
+    <p class="onerr" id="onErr" role="alert" hidden></p>
+    <div class="row"><button class="btn" type="button" data-close>Batal</button><button class="btn primary" type="submit" id="onGo">Buat ruang</button></div>
   </form>
 </dialog>
 
@@ -4847,12 +4930,12 @@ function newGame(mode){
   show("game");loadLevel();
 }
 function show(id){
-  keepAwake(id==="game"||id==="ff"||id==="exam"||id==="drill");
+  keepAwake(id==="game"||id==="ff"||id==="exam"||id==="drill"||id==="online");
   if(id!=="drill")drStopTimer();
   if(typeof musScreen==="function")musScreen(id);
-  ["start","ff","game","end","exam","examEnd","drill","drillEnd"].forEach(function(s){$(s).hidden=(s!==id);});
+  ["start","ff","game","end","exam","examEnd","drill","drillEnd","online"].forEach(function(s){$(s).hidden=(s!==id);});
   if(id!=="exam"&&E&&E.timer){clearInterval(E.timer);E.timer=null;}
-  $("routeOpen").hidden=(id!=="game");$("setBtn").hidden=(id==="game"||id==="drill"||id==="exam"||id==="ff");if(id!=="game"){stopDrone();document.body.classList.remove("tense");}
+  $("routeOpen").hidden=(id!=="game");$("setBtn").hidden=(id==="game"||id==="drill"||id==="exam"||id==="ff"||id==="online");if(id!=="game"){stopDrone();document.body.classList.remove("tense");}
   if(id!=="ff"&&F&&F.timer)clearInterval(F.timer);
   window.scrollTo(0,0);
 }
@@ -5939,6 +6022,7 @@ function activeWhat(){
   if(!$("game").hidden&&S&&!(S.phase==="revealed"&&S.history.length&&S.history[S.history.length-1].ok===false))return "Perjalanan ini akan berakhir dan hadiahnya tidak dicatat.";
   if(!$("ff").hidden&&F&&!F.done)return "Babak Jari Tercepat ini akan dibatalkan.";
   if(!$("exam").hidden&&E&&!E.done)return "Latihan ujian ini akan dibatalkan dan jawabanmu tidak dinilai.";
+  if(!$("online").hidden&&O&&O.code)return O.phase==="lobby"||O.phase==="end"?"Kamu akan keluar dari ruang duel ini.":"Duel ini masih berjalan. Kalau keluar, skormu tidak dicatat dan lawanmu kembali ke ruang tunggu.";
   if(!$("drill").hidden&&D&&D.kind!=="daily")return D.kind==="duel"?"Duel ini akan dihentikan dan skornya tidak dicatat.":"Sesi ini akan diakhiri. Jawaban yang sudah masuk tetap tercatat di rapor.";
   return "";
 }
@@ -5946,6 +6030,7 @@ function goHome(){
   closeDialogs();stopTimer();stopDrone();document.body.classList.remove("tense");
   if(E&&!E.done&&E.timer){clearInterval(E.timer);E.timer=null;}
   if(D)drStopTimer();
+  if(O)onClose();
   renderStats();show("start");$("homeLink").focus({preventScroll:true});
 }
 function homeClick(e){
@@ -5960,7 +6045,7 @@ function homeClick(e){
 }
 
 function wireMore(){
-  wireMusic();
+  wireMusic();wireOnline();
   $("homeLink").addEventListener("click",homeClick);
   $("leaveYes").addEventListener("click",goHome);
   $("leaveDlg").addEventListener("close",function(){
@@ -6040,7 +6125,7 @@ function musStop(){MUS.want=false;musPause();musNowUI();}
 function musScreen(id){
   if(!MUSIC.length)return;
   if(id==="exam"){musPause();return;}
-  musDuck(id==="game"||id==="ff"?0.7:1);
+  musDuck(id==="game"||id==="ff"||id==="online"?0.7:1);
   if(MUS.want&&musicOn())musStart();
 }
 function musSettingsChanged(){
@@ -6055,6 +6140,231 @@ function wireMusic(){
   document.addEventListener("pointerdown",first,{passive:true});document.addEventListener("keydown",first);
   $("npNext").addEventListener("click",function(){MUS.want=true;MUS.started=true;if(!MUS.el){musStart();return;}musNext(false);});
   document.addEventListener("visibilitychange",function(){if(document.hidden)musPause();else if(MUS.want&&musicOn()&&$("exam").hidden)musStart();});
+}
+
+/* ================= online.js: Duel Daring, two phones, one invite code, a small WebSocket server ================= */
+var DUEL_URL="";
+var O=null;
+function duelUrl(){var u=store.get("duelUrl","");return u||DUEL_URL;}
+function okUrl(u){return /^wss:\/\/[a-z0-9.-]+(:\d+)?(\/[\w\/.-]*)?$/i.test(u)||/^ws:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/[\w\/.-]*)?$/i.test(u);}
+function bankVer(){return hid(BANK.map(function(q){return q.id;}).join(","));}
+function onSend(m){if(O&&O.ws&&O.ws.readyState===1)O.ws.send(JSON.stringify(m));}
+function onNet(t){var el=$("onNet");el.hidden=!t;el.textContent=t||"";}
+
+function onConnect(first){
+  var url=duelUrl(),ws;
+  try{ws=new WebSocket(url);}catch(e){onFail("Server duel tidak bisa dihubungi.");return;}
+  O.ws=ws;O.opened=false;
+  var guard=setTimeout(function(){if(!O||O.ws!==ws||ws.readyState===1)return;try{ws.close();}catch(e){}},8000);
+  ws.onopen=function(){clearTimeout(guard);if(!O||O.ws!==ws)return;O.opened=true;O.tries=0;onNet("");ws.send(JSON.stringify(first()));};
+  ws.onmessage=function(e){if(!O||O.ws!==ws)return;var m;try{m=JSON.parse(e.data);}catch(x){return;}onMsg(m);};
+  ws.onclose=function(){clearTimeout(guard);if(!O||O.ws!==ws||O.quit)return;
+    if(!O.code){onFail(O.opened?"Sambungan ke server terputus. Coba lagi.":"Server duel tidak bisa dihubungi. Periksa sinyal, lalu coba lagi.");return;}
+    onRetry();
+  };
+}
+function onRetry(){
+  if(!O||O.quit)return;
+  O.tries=(O.tries||0)+1;
+  if(O.tries>12){onNet("Sambungan ke server duel terputus. Kamu bisa keluar dan membuat ruang baru.");return;}
+  onNet("Sambungan terputus. Menyambung ulang...");
+  clearTimeout(O.rt);O.rt=setTimeout(function(){if(O&&!O.quit)onConnect(function(){return {t:"resume",code:O.code,token:O.token};});},Math.min(5000,700*O.tries));
+}
+function onFail(msg){
+  var inDlg=$("onDlg").open||$("onDlg").hasAttribute("open");
+  if(inDlg){$("onErr").textContent=msg;$("onErr").hidden=false;$("onGo").disabled=false;}
+  else{onNet(msg);}
+  if(O&&!O.code){O.quit=true;try{O.ws.close();}catch(e){}O=null;}
+}
+
+function onMsg(m){
+  if(m.t==="err"){
+    if(m.code==="gone"){O.quit=true;onNet(m.msg);onShowEndless();return;}
+    if(!O.code){onFail(m.msg);return;}
+    onNet(m.msg);return;
+  }
+  if(m.t==="state"){
+    var fresh=!O.code;
+    O.code=m.code;O.token=m.token;O.you=m.you;O.players=m.players;
+    if(fresh){closeDlg("onDlg");$("onGo").disabled=false;show("online");}
+    if(m.ids)onLoadQs(m.ids);
+    if(m.phase==="lobby")onLobby();
+    else if(m.phase==="ask"){O.i=m.i;onAsk(m.left,m.mine);}
+    else if(m.phase==="reveal"&&m.res){O.i=m.i;if(!O.opts||O.shownI!==m.i)onAsk(0,null);onReveal({res:m.res,players:m.players,last:m.i>=m.n-1,next:3000});}
+    else if(m.phase==="end"){O.i=m.i;onEnd();}
+    else if(m.phase==="ready")onReady();
+    else onBar();
+    return;
+  }
+  if(m.t==="start"){O.players=m.players;if(!onLoadQs(m.ids))return;O.res=[];O.counted={};O.tallied=false;onReady();return;}
+  if(m.t==="q"){O.i=m.i;O.players=m.players;onAsk(m.left,null);return;}
+  if(m.t==="opp"){O.oppDone=true;onBar();return;}
+  if(m.t==="reveal"){onReveal(m);return;}
+  if(m.t==="end"){O.players=m.players;onEnd();return;}
+  if(m.t==="left"){
+    if(m.players)O.players=m.players;
+    if(m.gone){onNet(m.name+" keluar dari ruang.");}
+    else{onNet(m.name+" terputus. Menunggu dia kembali...");if(O.players[1-O.you])O.players[1-O.you].on=false;}
+    onBar();return;
+  }
+  if(m.t==="back"){O.players=m.players;onNet("");announce(m.name+" tersambung lagi.");onBar();return;}
+}
+function onLoadQs(ids){
+  var qs=ids.map(function(id){return BYID[id];});
+  if(qs.some(function(q){return !q;})){onSend({t:"miss"});return false;}
+  O.ids=ids;O.qs=qs;return true;
+}
+function onBar(){
+  if(!O||!O.players)return;
+  $("onBar").innerHTML=O.players.map(function(p,k){
+    var st=!p.on?"terputus":(O.phase==="ask"&&k!==O.you&&O.oppDone?"sudah menjawab":(O.phase==="ask"&&k===O.you&&O.picked!=null?"sudah menjawab":""));
+    return '<div class="pl'+(k===O.you?" me":"")+(p.on?"":" off")+'"><span>'+esc(p.name)+(k===O.you?" (kamu)":"")+'</span><b>'+p.score+'</b>'+(st?'<i>'+st+'</i>':'')+'</div>';
+  }).join("");
+  var me=O.players[O.you];$("onMe").textContent=me?me.score:0;
+}
+function onPanels(which){$("onBar").hidden=which==="end";$("onLobby").hidden=which!=="lobby";$("onPlay").hidden=which!=="play";$("onEnd").hidden=which!=="end";$("onTime").hidden=which!=="play";}
+function onLobby(){
+  O.phase="lobby";onStopTimer();onPanels("lobby");
+  var two=O.players.length>1,host=O.you===0;
+  $("onCount").textContent="Ruang tunggu";$("onCode").textContent=O.code;
+  $("onLobbyMsg").textContent=!two?"Kirim kode ini ke temanmu. Dia pilih Duel daring, lalu Masuk pakai kode.":host?O.players[1].name+" sudah masuk. Tekan Mulai duel kalau sudah siap.":"Kamu sudah masuk. Menunggu "+O.players[0].name+" memulai duel.";
+  $("onStart").hidden=!(host&&two);$("onInvite").hidden=two;
+  onBar();
+  announce($("onLobbyMsg").textContent);
+}
+function onReady(){
+  O.phase="ready";onPanels("play");$("onTime").hidden=true;
+  $("onCount").textContent="Bersiap";$("onCat").textContent="";$("onCat").className="label";$("onText").textContent="Soal pertama muncul sebentar lagi. Siapkan jempolmu.";
+  $("onOpts").innerHTML="";$("onFb").hidden=true;$("onFig").hidden=true;
+  O.players.forEach(function(p){p.score=0;p.right=0;});onBar();
+  announce("Duel dimulai. Soal pertama muncul sebentar lagi.");
+}
+function onAsk(left,mine){
+  O.phase="ask";O.oppDone=false;O.picked=null;O.shownI=O.i;onPanels("play");
+  var q=O.qs[O.i];O.q=q;
+  $("onCount").textContent="Soal "+(O.i+1)+" dari "+O.qs.length;
+  catChip($("onCat"),q.c,", tingkat "+q.t);qPhoto("on",q);$("onText").textContent=q.q;
+  O.opts=shuffle(q.o.map(function(t,k){return {text:t,k:k};}));
+  var box=$("onOpts");box.innerHTML="";
+  O.opts.forEach(function(o,j){
+    var b=document.createElement("button");b.type="button";b.className="ans";
+    b.innerHTML='<span class="key" aria-hidden="true">'+KEYS[j]+'</span><span class="txt"></span>';b.querySelector(".txt").textContent=o.text;
+    b.setAttribute("aria-label","Jawaban "+KEYS[j]+": "+o.text);b.addEventListener("click",function(){onPick(j);});box.appendChild(b);
+  });
+  $("onFb").hidden=true;
+  if(mine!=null){O.picked=mine;onLockUI();}
+  onTimer(left);onBar();
+  $("onText").focus({preventScroll:true});window.scrollTo(0,0);
+  announce("Soal "+(O.i+1)+". "+q.q);
+}
+function onTimer(left){
+  onStopTimer();O.deadline=Date.now()+left;O.left=-1;
+  var tick=function(){
+    var s=Math.max(0,Math.ceil((O.deadline-Date.now())/1000)),el=$("onTime");
+    if(s!==O.left){O.left=s;el.innerHTML=s+'<small>detik</small>';el.classList.toggle("low",s<=5);el.setAttribute("aria-label","Sisa waktu "+s+" detik");if(s<=5&&s>0&&O.picked==null)SFX.tick();}
+    if(s===0){onStopTimer();if(O.picked==null&&O.phase==="ask"){O.picked=-1;onLockUI();}}
+  };
+  tick();O.timer=setInterval(tick,200);
+}
+function onStopTimer(){if(O&&O.timer){clearInterval(O.timer);O.timer=null;}}
+function onPick(j){
+  if(!O||O.phase!=="ask"||O.picked!=null)return;
+  var o=O.opts[j];O.picked=o.k;
+  onSend({t:"ans",i:O.i,ok:o.k===0,pick:o.k});
+  onLockUI();buzz(20);onBar();
+}
+function onLockUI(){
+  var btns=$("onOpts").children;
+  for(var j=0;j<btns.length;j++){btns[j].disabled=true;if(O.opts[j].k===O.picked)btns[j].classList.add("mine");}
+  if(O.picked===-1)announce("Waktu habis.");else announce("Jawaban terkunci. Menunggu lawan.");
+}
+function onReveal(m){
+  O.phase="reveal";onStopTimer();O.players=m.players;$("onTime").hidden=true;
+  var q=O.q,me=m.res[O.you],op=m.res[1-O.you],opp=O.players[1-O.you],btns=$("onOpts").children;
+  for(var j=0;j<btns.length;j++){var b=btns[j];b.disabled=true;if(O.opts[j].k===0){b.classList.add("correct");addTag(b,"Benar");}else if(me&&O.opts[j].k===me.pick){b.classList.add("wrong");addTag(b,"Jawabanmu");}}
+  var ok=!!(me&&me.ok);
+  O.res=O.res||[];O.res[O.i]={q:q,me:me,op:op};
+  if(!O.counted)O.counted={};
+  if(!O.counted[O.i]){O.counted[O.i]=1;markSeen(q);recordCat(q.c,ok);noteWrong(q,ok);}
+  stamp($("onStamp"),ok?"+"+me.pts:me&&me.pick!=null?"Salah":"Waktu habis",ok?"":"bad");
+  var oname=opp?opp.name:"Lawan";
+  var otxt=!op||op.pick==null?oname+" tidak menjawab.":op.ok?oname+(ok?" juga":"")+" benar, +"+op.pts+".":oname+" memilih "+q.o[op.pick]+".";
+  $("onFbTitle").textContent=(ok?"Benar, +"+me.pts+" poin.":me&&me.pick!=null?"Belum tepat.":"Waktu habis.")+" "+otxt;
+  $("onFbAnswer").textContent=ok?"":"Jawaban yang benar: "+q.o[0]+".";$("onFbAnswer").hidden=ok;
+  $("onFbFact").textContent=q.f;
+  $("onNextMsg").textContent=m.last?"Itu soal terakhir. Hasil akhir sebentar lagi.":"Soal berikutnya muncul otomatis.";
+  $("onFb").hidden=false;onBar();
+  if(ok){SFX.correct();buzz(30);}else{SFX.wrong();buzz([70,50,70]);}
+  announce($("onFbTitle").textContent+" "+$("onFbAnswer").textContent);
+  $("onFb").scrollIntoView({block:"nearest",behavior:reduced?"auto":"smooth"});
+}
+function onEnd(){
+  O.phase="end";onStopTimer();onPanels("end");$("onNet").hidden=true;
+  var me=O.players[O.you],op=O.players[1-O.you],title;
+  $("onCount").textContent="Selesai";
+  if(!op)title="Duel selesai.";
+  else if(me.score===op.score)title="Seri, "+me.score+" lawan "+op.score+".";
+  else title=(me.score>op.score?"Kamu menang":op.name+" menang")+", "+Math.max(me.score,op.score)+" lawan "+Math.min(me.score,op.score)+".";
+  $("onEndTitle").textContent=title;
+  var n=O.qs?O.qs.length:10;
+  $("onEndSum").innerHTML='<div class="duelbar">'+O.players.map(function(p,k){return '<div class="pl'+(k===O.you?" me":"")+'"><span>'+esc(p.name)+'</span><b>'+p.score+'</b><small>'+p.right+' dari '+n+' benar</small></div>';}).join("")+'</div>'+(O.you!==0&&op?'<p class="note">'+esc(op.name)+' bisa memulai duel berikutnya di ruang yang sama.</p>':'');
+  if(!O.tallied){O.tallied=true;store.set("duels",store.get("duels",0)+1);}
+  var r='<h2>Pembahasan</h2>';
+  (O.res||[]).forEach(function(h,i){
+    if(!h)return;var st=h.me&&h.me.ok?'<span class="r-ok">Benar +'+h.me.pts+'</span>':h.me&&h.me.pick!=null?'<span class="r-bad">Salah: '+esc(h.q.o[h.me.pick])+'</span>':'<span class="r-bad">Tidak menjawab</span>';
+    r+='<div class="ritem"><div class="meta"><span>Soal '+(i+1)+'</span><span>'+esc(h.q.c)+' · tingkat '+h.q.t+'</span>'+st+'</div><div><p class="q">'+esc(h.q.q)+'</p><p>Jawaban: <b>'+esc(h.q.o[0])+'</b></p><p class="f">'+esc(h.q.f)+'</p></div></div>';
+  });
+  $("onReview").innerHTML=r;
+  $("onAgain").hidden=O.you!==0||!op;
+  SFX.gong();$("onEndTitle").focus({preventScroll:true});announce(title);
+}
+function onShowEndless(){onStopTimer();$("onStart").hidden=true;}
+function onPickQs(){
+  var mode=currentMode(),qs=[];
+  for(var r=1;r<=5;r++)for(var p=0;p<2;p++){var x=freshest(BANK.filter(function(q){return q.t===r&&qs.indexOf(q)<0&&inMode(q,mode);}),1)[0];if(x)qs.push(x);}
+  return qs.map(function(q){return q.id;});
+}
+function onClose(){
+  if(!O)return;O.quit=true;onStopTimer();clearTimeout(O.rt);
+  try{if(O.ws&&O.ws.readyState===1)O.ws.send(JSON.stringify({t:"quit"}));O.ws.close();}catch(e){}
+  O=null;onNet("");
+}
+function onInviteText(){return "Ayo duel otak di Puncak Nusantara. Kode ruangku: "+O.code+"\nBuka "+GAME_URL+"?gabung="+O.code;}
+function onKindSync(){var j=$("onKindJoin").checked;$("onCodeField").hidden=!j;$("onGo").textContent=j?"Masuk":"Buat ruang";$("onErr").hidden=true;}
+function openOnline(code){
+  $("onName").value=store.get("onName","")||playerName();
+  if(code){$("onKindJoin").checked=true;$("onCodeIn").value=code;}
+  onKindSync();$("onGo").disabled=false;openDlg("onDlg");
+}
+function wireOnline(){
+  var q=new URLSearchParams(location.search),du=q.get("duel"),gab=q.get("gabung");
+  if(du&&okUrl(du))store.set("duelUrl",du);
+  if(du==="off")store.set("duelUrl","");
+  var avail=okUrl(duelUrl())&&typeof WebSocket!=="undefined";
+  $("onBtn").hidden=!avail;
+  if(avail)$("duelText").textContent="Lawan teman di HP ini secara bergantian, atau dari HP masing-masing pakai kode undangan.";
+  $("onBtn").addEventListener("click",function(){openOnline("");});
+  $("onKindNew").addEventListener("change",onKindSync);$("onKindJoin").addEventListener("change",onKindSync);
+  $("onCodeIn").addEventListener("input",function(){var v=this.value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(v!==this.value)this.value=v;});
+  $("onForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=($("onName").value||"").trim()||playerName(),join=$("onKindJoin").checked,code=($("onCodeIn").value||"").trim().toUpperCase();
+    if(join&&code.length!==5){$("onErr").textContent="Kode ruang terdiri dari lima huruf atau angka.";$("onErr").hidden=false;$("onCodeIn").focus();return;}
+    store.set("onName",name);$("onErr").hidden=true;$("onGo").disabled=true;
+    if(O)onClose();
+    O={code:"",quit:false};
+    onConnect(function(){return join?{t:"join",code:code,name:name,ver:bankVer()}:{t:"create",name:name,ver:bankVer()};});
+  });
+  $("onDlg").addEventListener("close",function(){if(O&&!O.code)onClose();});
+  $("onInvite").addEventListener("click",function(){shareFile=null;shareNow(onInviteText());});
+  $("onStart").addEventListener("click",function(){var ids=onPickQs();$("onStart").hidden=true;onSend({t:"start",ids:ids});});
+  $("onAgain").addEventListener("click",function(){onSend({t:"again"});});
+  $("onShare").addEventListener("click",function(){
+    var me=O&&O.players[O.you],op=O&&O.players[1-O.you];if(!me)return;
+    shareFile=null;shareNow("Duel daring Puncak Nusantara: "+me.name+" "+me.score+(op?", "+op.name+" "+op.score:"")+". Tantang aku: "+GAME_URL);
+  });
+  $("onQuit").addEventListener("click",function(){var msg=activeWhat();if(msg){$("leaveBody").textContent=msg;openDlg("leaveDlg");return;}onClose();renderStats();show("start");});
+  if(gab&&avail){history.replaceState(null,"",location.pathname);setTimeout(function(){openOnline(gab.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,5));},300);}
 }
 
 
@@ -6118,7 +6428,7 @@ $("pName").value=store.get("name","");$("ffOn").checked=store.get("ff",true);
 useRoute(store.get("route","nusantara"));
 setMuted(muted);applySettings();renderStats();
 setupInstall();wireMore();
-window.__pn={mus:function(){return MUS;},bank:BANK,state:function(){return S;},ff:function(){return F;},exam:function(){return E;},drill:function(){return D;},daily:dailyQuestions,toast:showToast};
+window.__pn={on:function(){return O;},mus:function(){return MUS;},bank:BANK,state:function(){return S;},ff:function(){return F;},exam:function(){return E;},drill:function(){return D;},daily:dailyQuestions,toast:showToast};
 })();
 
 </script>

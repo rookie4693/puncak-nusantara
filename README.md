@@ -11,3 +11,15 @@ Main: https://rookie4693.github.io/puncak-nusantara/
 - `icons/` ikon aplikasi dan gambar pratinjau tautan
 
 Setelah mengubah apa pun di `src/`, jalankan `sh build.sh` lalu commit hasilnya.
+
+## Duel daring (server sendiri)
+
+Mode Duel daring mempertemukan dua HP lewat kode undangan lima huruf. Soal dipilih oleh HP tuan rumah, sedangkan server kecil di `server/` mengatur ruang, waktu 20 detik per soal, dan skor (100 poin untuk jawaban benar, ditambah bonus kecepatan sampai 100 poin).
+
+Pasang di VPS Ubuntu 24.04:
+
+```
+curl -fsSL https://raw.githubusercontent.com/rookie4693/puncak-nusantara/main/server/install.sh | sudo bash -s duel.domainmu.com
+```
+
+Skrip ini memasang Node.js, Caddy (HTTPS otomatis), dan layanan systemd `puncak-duel`. Setelah itu, isi `src/duel.json` dengan `{"url":"wss://duel.domainmu.com/duel"}` lalu jalankan `sh build.sh`. Untuk mencoba sebelum alamatnya dipasang permanen, buka gim dengan `?duel=wss://duel.domainmu.com/duel` sekali di tiap HP.

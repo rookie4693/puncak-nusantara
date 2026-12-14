@@ -436,6 +436,7 @@ function activeWhat(){
   if(!$("game").hidden&&S&&!(S.phase==="revealed"&&S.history.length&&S.history[S.history.length-1].ok===false))return "Perjalanan ini akan berakhir dan hadiahnya tidak dicatat.";
   if(!$("ff").hidden&&F&&!F.done)return "Babak Jari Tercepat ini akan dibatalkan.";
   if(!$("exam").hidden&&E&&!E.done)return "Latihan ujian ini akan dibatalkan dan jawabanmu tidak dinilai.";
+  if(!$("online").hidden&&O&&O.code)return O.phase==="lobby"||O.phase==="end"?"Kamu akan keluar dari ruang duel ini.":"Duel ini masih berjalan. Kalau keluar, skormu tidak dicatat dan lawanmu kembali ke ruang tunggu.";
   if(!$("drill").hidden&&D&&D.kind!=="daily")return D.kind==="duel"?"Duel ini akan dihentikan dan skornya tidak dicatat.":"Sesi ini akan diakhiri. Jawaban yang sudah masuk tetap tercatat di rapor.";
   return "";
 }
@@ -443,6 +444,7 @@ function goHome(){
   closeDialogs();stopTimer();stopDrone();document.body.classList.remove("tense");
   if(E&&!E.done&&E.timer){clearInterval(E.timer);E.timer=null;}
   if(D)drStopTimer();
+  if(O)onClose();
   renderStats();show("start");$("homeLink").focus({preventScroll:true});
 }
 function homeClick(e){
@@ -457,7 +459,7 @@ function homeClick(e){
 }
 
 function wireMore(){
-  wireMusic();
+  wireMusic();wireOnline();
   $("homeLink").addEventListener("click",homeClick);
   $("leaveYes").addEventListener("click",goHome);
   $("leaveDlg").addEventListener("close",function(){

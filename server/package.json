@@ -1,0 +1,10 @@
+{
+  "name": "puncak-duel-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Server Duel Otak realtime untuk Puncak Nusantara",
+  "main": "duel-server.js",
+  "scripts": { "start": "node duel-server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "8.18.3" }
+}

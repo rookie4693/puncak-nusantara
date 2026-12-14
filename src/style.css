@@ -590,3 +590,17 @@ a.wordmark:focus-visible{outline:3px solid var(--kunyit);outline-offset:2px}
 .np-t b{font-family:var(--fd);font-size:15.5px}
 .np-t small{color:var(--muted);font-size:13px}
 @media (max-width:900px){.nowplay{order:5}}
+
+/* duel daring */
+.segs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.onpick{margin:12px 0}
+.onnet{margin:10px 0 0;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--t-kunyit);font-weight:700}
+.onbar{margin-top:12px}
+.onbar .pl i{font-style:normal;font-size:13.5px;font-family:var(--fb);font-weight:600;flex-basis:100%;color:var(--muted)}
+.onbar .pl.me{background:var(--t-laut)}
+.onbar .pl.off{opacity:.7;border-style:dashed}
+.onlobby,.onend{margin-top:14px}
+.oncode{font-family:var(--fd);font-weight:800;font-size:clamp(40px,12vw,64px);letter-spacing:.14em;margin:4px 0 6px;line-height:1.1;font-variant-numeric:tabular-nums}
+.onerr{margin:8px 0 0;padding:10px 12px;border-radius:10px;border:2px solid var(--merah);font-weight:700}
+#onCodeIn{text-transform:uppercase;letter-spacing:.12em;font-family:var(--fd);font-size:22px}
+#online .answers .ans.mine{outline:3px solid var(--laut);outline-offset:2px}

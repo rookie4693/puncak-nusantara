@@ -100,8 +100,9 @@
         </div>
         <div class="xcard c-langit">
           <h2><span class="xi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M10 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></span>Duel</h2>
-          <p>Dua pemain, satu HP. Lima babak, soal makin sulit, poin makin besar. Gantian menjawab.</p>
-          <button class="btn" id="duelBtn" type="button" aria-haspopup="dialog">Mulai duel</button>
+          <p id="duelText">Dua pemain, satu HP. Lima babak, soal makin sulit, poin makin besar. Gantian menjawab.</p>
+          <button class="btn" id="duelBtn" type="button" aria-haspopup="dialog">Duel di satu HP</button>
+          <button class="btn primary" id="onBtn" type="button" aria-haspopup="dialog" hidden>Duel daring pakai kode</button>
         </div>
         <div class="xcard c-daun">
           <h2><span class="xi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></span>Lencana</h2>
@@ -304,6 +305,56 @@
       </div>
     </section>
 
+    <section id="online" hidden aria-label="Duel daring">
+      <div class="exam">
+        <div class="whereabouts exhead">
+          <div class="place"><span class="label">Duel daring</span><b id="onCount">Ruang tunggu</b></div>
+          <div class="prize"><span>Skormu</span><b id="onMe">0</b></div>
+          <div class="drtime" id="onTime" role="timer" hidden></div>
+        </div>
+        <p class="onnet" id="onNet" role="status" hidden></p>
+        <div class="duelbar onbar" id="onBar"></div>
+        <div class="panel onlobby" id="onLobby">
+          <span class="label">Kode ruang</span>
+          <p class="oncode" id="onCode" aria-live="polite"></p>
+          <p id="onLobbyMsg"></p>
+          <div class="row">
+            <button class="btn" id="onInvite" type="button">Bagikan undangan</button>
+            <button class="btn primary" id="onStart" type="button" hidden>Mulai duel</button>
+          </div>
+          <p class="note" id="onRule">Sepuluh soal, 20 detik per soal. Benar dapat 100 poin, ditambah bonus sampai 100 poin kalau menjawab lebih cepat.</p>
+        </div>
+        <div id="onPlay" hidden>
+          <div class="qcard">
+            <div class="kawung" aria-hidden="true"></div>
+            <figure class="qphoto" id="onFig" hidden><img id="onImg" alt="" width="640" height="360"><button class="photo-cr" type="button" id="onCr" aria-label="Kredit foto"></button></figure>
+            <div class="q-in">
+              <span class="label" id="onCat"></span>
+              <h2 class="qtext" id="onText" tabindex="-1"></h2>
+            </div>
+          </div>
+          <div class="answers" id="onOpts" role="group" aria-label="Pilihan jawaban"></div>
+          <div class="panel feedback" id="onFb" hidden>
+            <span class="stamp" id="onStamp"></span>
+            <h2 id="onFbTitle"></h2>
+            <p id="onFbAnswer"></p>
+            <p class="fact" id="onFbFact"></p>
+            <p class="note" id="onNextMsg"></p>
+          </div>
+        </div>
+        <div class="panel onend" id="onEnd" hidden>
+          <h2 id="onEndTitle" tabindex="-1"></h2>
+          <div id="onEndSum"></div>
+          <div class="row">
+            <button class="btn primary" id="onAgain" type="button">Main lagi di ruang ini</button>
+            <button class="btn" id="onShare" type="button">Bagikan hasil</button>
+          </div>
+          <div class="review" id="onReview"></div>
+        </div>
+        <div class="row"><button class="btn" id="onQuit" type="button">Keluar dari duel</button></div>
+      </div>
+    </section>
+
     <section id="drillEnd" hidden aria-labelledby="drEndTitle">
       <div class="result">
         <div>
@@ -429,6 +480,24 @@
     <div class="field"><label for="duelA">Pemain pertama</label><input id="duelA" maxlength="16" autocomplete="off" placeholder="Pemain 1"></div>
     <div class="field"><label for="duelB">Pemain kedua</label><input id="duelB" maxlength="16" autocomplete="off" placeholder="Pemain 2"></div>
     <div class="row"><button class="btn" type="button" data-close>Batal</button><button class="btn primary" type="submit">Mulai duel</button></div>
+  </form>
+</dialog>
+
+<dialog id="onDlg" aria-labelledby="onDlgTitle">
+  <form class="dlg" id="onForm">
+    <h2 id="onDlgTitle">Duel daring</h2>
+    <p>Kamu dan temanmu menjawab soal yang sama pada saat yang sama, dari HP masing-masing. Makin cepat benar, makin besar poinnya.</p>
+    <div class="field"><label for="onName">Namamu</label><input id="onName" maxlength="16" autocomplete="off" placeholder="Pendaki"></div>
+    <fieldset class="seg onpick">
+      <legend>Mau apa?</legend>
+      <div class="segs two">
+        <label><input type="radio" name="onKind" value="new" id="onKindNew" checked><span>Buat ruang baru</span></label>
+        <label><input type="radio" name="onKind" value="join" id="onKindJoin"><span>Masuk pakai kode</span></label>
+      </div>
+    </fieldset>
+    <div class="field" id="onCodeField" hidden><label for="onCodeIn">Kode dari temanmu</label><input id="onCodeIn" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Contoh: K7MQ2"></div>
+    <p class="onerr" id="onErr" role="alert" hidden></p>
+    <div class="row"><button class="btn" type="button" data-close>Batal</button><button class="btn primary" type="submit" id="onGo">Buat ruang</button></div>
   </form>
 </dialog>
 
